@@ -1,0 +1,16 @@
+:root{--ink:#12343b;--teal:#0f766e;--mint:#d9f2ec;--bg:#f3f8f8;--line:#d5e3e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--ink);color:#fff;font-size:17px}
+header .ghost{color:#fff;margin-left:10px}main{max-width:1100px;margin:auto;padding:24px 16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.hero{display:flex;justify-content:space-between;align-items:center;background:var(--mint);border-radius:16px;padding:12px 32px;gap:16px}
+.hero img{width:230px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}.two img{width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stats strong{display:block;font-size:30px;color:var(--teal)}
+.stack,.grid{display:grid;gap:12px}.grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end}
+input,select{display:block;width:100%;padding:9px;margin-top:4px;border:1px solid var(--line);border-radius:6px;font:inherit}
+button{background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer}
+.ghost{background:none;color:var(--teal);padding:4px 10px;margin:2px}a{color:var(--teal)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:9px;text-align:left;border-bottom:1px solid var(--line)}
+.tag{padding:3px 10px;border-radius:20px;background:#eef}.Pending{background:#fff1c2}.Approved{background:var(--mint)}.Completed{background:#dbeafe}.Rejected,.Cancelled{background:#fde2e2}
+.flash{background:#fff1c2;padding:10px 14px;border-radius:6px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero img{width:110px}.hero{padding:12px 16px}}

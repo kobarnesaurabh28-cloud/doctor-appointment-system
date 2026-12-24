@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MediBook</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><b>✚ MediBook</b>{% if g.user %}<form method="post" action="/logout">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">{{ g.user.name }} <button class="ghost">Sign out</button></form>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

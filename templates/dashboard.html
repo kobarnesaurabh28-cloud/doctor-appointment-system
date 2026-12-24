@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block body %}
+{% set role = g.user.role %}
+<section class="hero"><div><h1>Hello, {{ g.user.name }}</h1>
+<p>{{ {"patient":"Book a visit and track its status.","doctor":"Review requests and manage your schedule.","admin":"Monitor appointments and manage accounts."}[role] }}</p></div>
+<img src="/static/doctor.svg" alt="Doctor with stethoscope"></section>
+<div class="stats">{% for k,v in stats.items() %}<div class="panel"><strong>{{ v }}</strong>{{ k }}</div>{% endfor %}</div>
+{% if role == "patient" %}
+<h2>Book an appointment</h2><form method="post" action="/book" class="panel grid">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Doctor<select name="doctor" required>{% for d in doctors %}<option value="{{ d.id }}">{{ d.name }}, {{ d.specialization }}</option>{% endfor %}</select></label>
+<label>Date<input type="date" name="date" min="{{ today }}" required></label>
+<label>Time<select name="time">{% for s in slots %}<option>{{ s }}</option>{% endfor %}</select></label>
+<label>Reason<input name="reason" maxlength="255" required></label><button>Book appointment</button></form>
+{% endif %}
+<h2>Appointments</h2><div class="panel scroll"><table>
+<tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+{% for a in rows %}<tr><td>{{ a.appt_date.strftime("%d %b %Y") }}</td><td>{{ a.appt_time }}</td><td>{{ a.patient }}</td>
+<td>{{ a.doctor }}</td><td>{{ a.reason }}</td><td><span class="tag {{ a.status }}">{{ a.status }}</span></td>
+<td><form method="post" action="/status/{{ a.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for s in moves.get(a.status, []) %}<button class="ghost" name="status" value="{{ s }}">{{ {"Approved":"Approve","Rejected":"Reject","Completed":"Complete","Cancelled":"Cancel"}[s] }}</button>{% endfor %}</form></td></tr>
+{% else %}<tr><td colspan="7">No appointments yet.</td></tr>{% endfor %}</table></div>
+{% if role == "admin" %}
+<h2>Add a doctor</h2><form method="post" action="/doctors" class="panel grid">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Name<input name="name" required></label><label>Specialization<input name="specialization" required></label>
+<label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="6" required></label>
+<button>Add doctor</button></form>
+<h2>Accounts</h2><div class="panel scroll"><table>{% for p in users %}<tr><td>{{ p.name }}</td><td>{{ p.email }}</td><td>{{ p.role|title }}</td>
+<td><form method="post" action="/users/{{ p.id }}/remove"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ghost">Deactivate</button></form></td></tr>{% endfor %}</table></div>
+{% endif %}{% endblock %}

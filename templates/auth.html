@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="two"><img src="/static/clinic.svg" alt="Clinic building">
+<form method="post" class="panel stack"><h1>{{ "Create patient account" if register else "Sign in" }}</h1>
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% if register %}<label>Full name<input name="name" required></label>{% endif %}
+<label>Email<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" minlength="6" required></label>
+<button>{{ "Create account" if register else "Sign in" }}</button>
+<a href="{{ '/' if register else '/register' }}">{{ "I already have an account" if register else "New patient? Register" }}</a>
+</form></div>{% endblock %}
